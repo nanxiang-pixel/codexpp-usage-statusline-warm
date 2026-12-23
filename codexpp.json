@@ -1,0 +1,40 @@
+{
+  "id": "usage-statusline-warm",
+  "name": "用量状态栏（极简暖色版）",
+  "version": "1.2.1",
+  "description": "在输入框右下角显示解码速度、缓存命中率、Token 用量、上下文占用，并提供原版居中 / 右下角极简两种可选样式。",
+  "engines": {
+    "codexpp": 1
+  },
+  "renderer": [
+    "statusline.js",
+    "main.js"
+  ],
+  "permissions": {
+    "routes": [
+      "/thread-usage-live",
+      "/thread-usage-history",
+      "/request-log/recent",
+      "/diagnostics/log"
+    ]
+  },
+  "repository": "nanxiang-pixel/codexpp-usage-statusline-warm",
+  "config": {
+    "appearance": {
+      "type": "select",
+      "title": "状态栏样式",
+      "description": "选择状态栏的视觉样式",
+      "options": [
+        {
+          "value": "default",
+          "label": "原版居中"
+        },
+        {
+          "value": "minimal",
+          "label": "右下角极简"
+        }
+      ],
+      "default": "default"
+    }
+  }
+}
