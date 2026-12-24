@@ -53,4 +53,4 @@ Codex++ 扩展设置中新增 `状态栏样式`：
 - 可选 `appearance=minimal` 使用透明右下角小字、暖色低对比配色；
 - 数据采集、请求路由和权限范围不变。
 
-![minimal preview](docs/images/statusline-minimal.png)
+![minimal preview](statusline-minimal.png)
