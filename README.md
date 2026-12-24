@@ -41,6 +41,6 @@ Codex++ 扩展设置中提供 `状态栏配色`：
 - `深色背景`：固定使用深色背景暖色小字。
 - `浅色背景`：固定使用白色背景深色小字。
 
-状态栏固定为输入框右下角、透明背景、右对齐布局，不再提供原版居中选项。
+状态栏改编自原作者 [YOUIMARK](https://github.com/YOUIMARK) 的 [codexpp-usage-statusline](https://github.com/YOUIMARK/codexpp-usage-statusline)，在原作者开源实现基础上调整了布局、配色与主题适配；本版本继续遵循原项目许可证与原作者设定。
 
 ![minimal preview](statusline-minimal.png)
