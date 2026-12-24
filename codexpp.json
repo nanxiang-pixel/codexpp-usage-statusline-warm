@@ -1,8 +1,8 @@
 {
   "id": "usage-statusline-warm",
   "name": "用量状态栏（极简暖色版）",
-  "version": "1.2.1",
-  "description": "在输入框右下角显示解码速度、缓存命中率、Token 用量、上下文占用，并提供原版居中 / 右下角极简两种可选样式。",
+  "version": "1.2.2",
+  "description": "在输入框右下角显示解码速度、缓存命中率、Token 用量、上下文占用；颜色自动跟随 Codex 深浅主题，也可手动指定深色或浅色背景配色。",
   "engines": {
     "codexpp": 1
   },
@@ -22,19 +22,23 @@
   "config": {
     "appearance": {
       "type": "select",
-      "title": "状态栏样式",
-      "description": "选择状态栏的视觉样式",
+      "title": "状态栏配色",
+      "description": "选择状态栏配色模式，auto 跟随 Codex 的浅色/深色主题",
       "options": [
         {
-          "value": "default",
-          "label": "原版居中"
+          "value": "auto",
+          "label": "跟随主题"
         },
         {
-          "value": "minimal",
-          "label": "右下角极简"
+          "value": "dark",
+          "label": "深色背景"
+        },
+        {
+          "value": "light",
+          "label": "浅色背景"
         }
       ],
-      "default": "default"
+      "default": "auto"
     }
   }
 }

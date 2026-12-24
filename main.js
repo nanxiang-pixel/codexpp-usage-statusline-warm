@@ -3,7 +3,7 @@
   // 解码速度来自请求日志；缓存和上下文仍来自 rollout 尾部。
   // 算好的读数作为服务 codexpp.usage 提供：cached(threadId?) → { speed, decodeSpeed, outputThroughput, cache, context, stale, modelContextWindow } | null。
   codexPlus.extension((ctx) => {
-    const appearance = ctx.config?.appearance === "minimal" ? "minimal" : "default";
+    const appearance = ["auto", "dark", "light"].includes(ctx.config?.appearance) ? ctx.config.appearance : "auto";
     codexPlusUsageHost.setAppearance?.(appearance);
     codexPlusUsageHost.call = (route, payload) => ctx.call(route, payload);
     codexPlusUsageHost.readCompletedTurns = (threadId) => ctx.get("sessionQuery")?.filterEvents(threadId, {
@@ -33,6 +33,21 @@
       const disposeAgentStatus = ctx.on("agent/status", ({ sessionId, status }) => {
         if (status === "idle" || status === "aborted") codexPlusUsageNoteTurnCompleted(sessionId);
       });
+      const disposeTheme = (() => {
+        const media = window.matchMedia?.("(prefers-color-scheme: dark)");
+        const onChange = () => codexPlusUsageHost.syncTheme?.();
+        media?.addEventListener?.("change", onChange);
+        const root = document.documentElement;
+        const body = document.body;
+        const observer = new MutationObserver(onChange);
+        const opts = { attributes: true, attributeFilter: ["class", "data-theme", "data-appearance", "data-color-mode"] };
+        if (root) observer.observe(root, opts);
+        if (body) observer.observe(body, opts);
+        return () => {
+          media?.removeEventListener?.("change", onChange);
+          observer.disconnect();
+        };
+      })();
       const disposeLegacyCompletion = ctx.on("codex/turn/completed", (params) => {
         codexPlusUsageNoteTurnCompleted(params?.threadId);
       });
@@ -41,6 +56,7 @@
         disposeLegacyCompletion?.();
         disposeAgentStatus?.();
         disposeScan?.();
+        disposeTheme?.();
         stopCodexPlusUsageStatusLine();
       };
     });
